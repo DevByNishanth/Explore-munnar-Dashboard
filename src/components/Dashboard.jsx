@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Bell, ChevronDown } from "lucide-react";
+import { Bell, ChevronDown, KeyRound, LogOut } from "lucide-react";
 import man from "../assets/man.jpg";
 import DashboardStatCard from "./DashboardStatCard";
 import HotelBookingBarChart from "./HotelBookingBarChart";
@@ -8,6 +8,8 @@ import DashboardHotelTable from "./DashboardHotelTable";
 import { Link } from "react-router-dom";
 import { buttonBaseClasses } from "@mui/material";
 import ItnearyBarChart from "./ItnearyBarChart";
+import { useAuth } from "../context/AuthContext";
+import ChangePasswordModal from "./ChangePasswordModal";
 
 const months = [
   "Jan",
@@ -27,6 +29,9 @@ const Dashboard = () => {
   // states
   const [isMonthFilterDropdown, setIsMonthFilterDropdown] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState(months[new Date().getMonth()]); // Default to current month
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const { user, logout, sendPasswordChangeOtp, changePassword } = useAuth();
 
   // ref's
   const monthFilterDropdownRef = useRef(null);
@@ -62,12 +67,17 @@ const Dashboard = () => {
               <Bell className="cursor-pointer" />
               <div className="red-box w-2 h-2 bg-red-400 rounded-full absolute top-[0px] right-1 "></div>
             </div>
-            <div className="profile-dropdown flex items-center gap-2 bg-gray-100 w-fit px-4 py-2 rounded-full">
-              <div className="bg-green-800 text-white w-[30px] h-[30px] rounded-full flex items-center justify-center">
-                <p>A</p>
-              </div>
-              <h1>Admin</h1>
-              <ChevronDown className="text-gray-500" />
+            <div className="profile-dropdown relative">
+              <button type="button" aria-expanded={isAccountMenuOpen} onClick={() => setIsAccountMenuOpen((open) => !open)} className="flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1.5 hover:bg-gray-200">
+                <div className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-green-800 text-white"><p>{(user?.name || user?.email || "A").charAt(0).toUpperCase()}</p></div>
+                <span className="max-w-36 truncate text-sm">{user?.name || "Admin"}</span>
+                <ChevronDown className={`text-gray-500 transition-transform ${isAccountMenuOpen ? "rotate-180" : ""}`} size={17} />
+              </button>
+              {isAccountMenuOpen && <div className="absolute right-0 top-full z-30 mt-2 w-64 overflow-hidden rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+                <div className="border-b border-gray-100 px-4 py-2"><p className="truncate text-sm font-medium text-gray-800">{user?.name || "Admin"}</p><p className="truncate text-xs text-gray-500">{user?.email}</p></div>
+                <button type="button" onClick={() => { setIsAccountMenuOpen(false); setIsPasswordModalOpen(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-gray-700 hover:bg-gray-50"><KeyRound size={17} /> Change password</button>
+                <button type="button" onClick={logout} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-red-700 hover:bg-red-50"><LogOut size={17} /> Log out</button>
+              </div>}
             </div>
           </div>
         </div>
@@ -144,6 +154,7 @@ const Dashboard = () => {
         </div>
         {/* <ItnearyBarChart /> */}
       </section>
+      {isPasswordModalOpen && <ChangePasswordModal email={user?.email || ""} onClose={() => setIsPasswordModalOpen(false)} onSendOtp={sendPasswordChangeOtp} onChangePassword={changePassword} onRelogin={logout} />}
     </>
   );
 };

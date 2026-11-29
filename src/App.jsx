@@ -28,12 +28,12 @@ import LoginModal from "./components/LoginModal";
 import { useAuth } from "./context/AuthContext";
 
 function LoginEntry() {
-  const { login, signup, user, loading } = useAuth();
+  const { login, signup, token, user, loading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const destination = location.state?.from?.pathname || "/";
   if (loading) return <div className="min-h-screen flex items-center justify-center text-gray-600">Loading...</div>;
-  if (user?.role === "ADMIN") return <Navigate to={destination} replace />;
+  if (token && user?.role === "ADMIN") return <Navigate to={destination} replace />;
   return <LoginModal open onClose={() => navigate("/")} onLogin={login} onSignup={signup} onSuccess={() => navigate(destination, { replace: true })} accessDenied={location.state?.accessDenied} />;
 }
 const App = () => {
@@ -65,11 +65,10 @@ const App = () => {
           <Route path="/homepageSlides" element={<HomepageSlidesPage />} />
           <Route path="/BusTimings" element={<BusTimingsPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/hotels/addHotels" element={<HotelAddForm />} />
+          <Route path="/hotels" element={<HotelsPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
         </Route>
-        
-        <Route path="/hotels/addHotels" element={<HotelAddForm />} /> F
-        <Route path="/hotels" element={<HotelsPage />} />
-        <Route path="/reports" element={<ReportsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

@@ -151,7 +151,7 @@ const EnquiriesTable = () => {
             {/* TABLE */}
             <section className="mt-3 border border-gray-300 max-h-[calc(100vh-200px)] overflow-auto">
                 <table className="w-full">
-                    <thead className="bg-[#124523] text-white sticky top-0">
+                    <thead className="bg-[#124523] z-10 text-white sticky top-0">
                         <tr>
                             {tableheader.map((item, index) => (
                                 <td key={index} className="py-2 px-2">

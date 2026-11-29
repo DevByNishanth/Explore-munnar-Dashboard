@@ -34,7 +34,7 @@ const HotelCanvas = ({ setIsCanvas, canvasData, getHotelBookings }) => {
     try {
       const response = await axios.put(
         `${apiUrl}/api/hotel-booking/${canvasData.id}`,
-        { status: selectedSatus }
+        { status: selectedSatus },
       );
       getHotelBookings();
     } catch (err) {
@@ -45,7 +45,7 @@ const HotelCanvas = ({ setIsCanvas, canvasData, getHotelBookings }) => {
     <>
       <section
         ref={canvasRef}
-        className="bg-white w-[65%] z-20 absolute right-0 top-0 h-[100vh] p-4"
+        className="bg-white w-[65%] z-20 absolute right-0 top-0 h-[100vh] overflow-auto p-4"
       >
         <div className="hotel-image-slider ">
           <img
@@ -62,8 +62,8 @@ const HotelCanvas = ({ setIsCanvas, canvasData, getHotelBookings }) => {
                   status.toLowerCase() == "pending"
                     ? "bg-rose-400 text-white"
                     : status.toLowerCase() == "canceled"
-                    ? "bg-gray-200 border border-gray-300"
-                    : "bg-emerald-500 text-white"
+                      ? "bg-gray-200 border border-gray-300"
+                      : "bg-emerald-500 text-white"
                 }`}
               >
                 {status.toUpperCase()}
