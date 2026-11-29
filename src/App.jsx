@@ -1,4 +1,10 @@
-import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 import DashboardHeader from "./components/DashboardHeader";
 import Sidebar from "./components/Sidebar";
@@ -32,9 +38,24 @@ function LoginEntry() {
   const location = useLocation();
   const navigate = useNavigate();
   const destination = location.state?.from?.pathname || "/";
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-gray-600">Loading...</div>;
-  if (token && user?.role === "ADMIN") return <Navigate to={destination} replace />;
-  return <LoginModal open onClose={() => navigate("/")} onLogin={login} onSignup={signup} onSuccess={() => navigate(destination, { replace: true })} accessDenied={location.state?.accessDenied} />;
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center text-gray-600">
+        Loading...
+      </div>
+    );
+  if (token && user?.role === "ADMIN")
+    return <Navigate to={destination} replace />;
+  return (
+    <LoginModal
+      open
+      onClose={() => navigate("/")}
+      onLogin={login}
+      onSignup={signup}
+      onSuccess={() => navigate(destination, { replace: true })}
+      accessDenied={location.state?.accessDenied}
+    />
+  );
 }
 const App = () => {
   return (
