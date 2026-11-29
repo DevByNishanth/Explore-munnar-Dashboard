@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, LockKeyhole, Mail, Mountain, Phone, UserRound } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Mountain, Phone, UserRound } from "lucide-react";
 import logo from "../assets/logo.svg";
 import loginImage from "../assets/img1.jpg";
 
@@ -10,6 +10,7 @@ const LoginModal = ({ open, onLogin, onSignup, onSuccess, accessDenied }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -68,13 +69,13 @@ const LoginModal = ({ open, onLogin, onSignup, onSuccess, accessDenied }) => {
           <form onSubmit={handleSubmit} className={mode === "signup" ? "grid grid-cols-1 gap-5 sm:grid-cols-2" : "space-y-5"}>
             {mode === "signup" && <label className="block"><span className={labelClass}>Full name</span><span className="relative block"><UserRound size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" /><input value={name} onChange={(e) => setName(e.target.value)} className={`${fieldClass} pl-11`} placeholder="Your name" autoComplete="name" required /></span></label>}
             <label className="block"><span className={labelClass}>Email address</span><span className="relative block"><Mail size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" /><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${fieldClass} pl-11`} placeholder="you@example.com" autoComplete="email" required /></span></label>
-            <label className="block"><span className={labelClass}>Password</span><span className="relative block"><LockKeyhole size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" /><input value={password} onChange={(e) => setPassword(e.target.value)} type="password" className={`${fieldClass} pl-11`} placeholder="Enter your password" autoComplete={mode === "login" ? "current-password" : "new-password"} required /></span></label>
+            <label className="block"><span className={labelClass}>Password</span><span className="relative block"><LockKeyhole size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" /><input value={password} onChange={(e) => setPassword(e.target.value)} type={showPassword ? "text" : "password"} className={`${fieldClass} pl-11 pr-12`} placeholder="Enter your password" autoComplete={mode === "login" ? "current-password" : "new-password"} required /><button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-stone-400 transition hover:text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/30"><span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>{showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}</button></span></label>
             {mode === "signup" && <label className="block"><span className={labelClass}>Phone number <span className="font-normal text-stone-400">(optional)</span></span><span className="relative block"><Phone size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" /><input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} className={`${fieldClass} pl-11`} placeholder="+91 98765 43210" autoComplete="tel" /></span></label>}
             {error && <p role="alert" className={`rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 ${mode === "signup" ? "sm:col-span-2" : ""}`}>{error}</p>}
             <button type="submit" disabled={loading} className={`btn-green group flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-950/15 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60 ${mode === "signup" ? "sm:col-span-2" : ""}`}>{loading ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}<ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" /></button>
           </form>
 
-          <div className="mt-7 text-center text-sm text-stone-500">{mode === "login" ? "New to the admin portal?" : "Already have an account?"} <button type="button" disabled={loading} onClick={() => { setError(""); setMode(mode === "login" ? "signup" : "login"); }} className="font-semibold text-emerald-800 hover:text-emerald-950 hover:underline">{mode === "login" ? "Create an account" : "Sign in"}</button></div>
+          {mode === "signup" && <div className="mt-7 text-center text-sm text-stone-500">Already have an account? <button type="button" disabled={loading} onClick={() => { setError(""); setMode("login"); }} className="font-semibold text-emerald-800 hover:text-emerald-950 hover:underline">Sign in</button></div>}
         </div>
 
       </section>

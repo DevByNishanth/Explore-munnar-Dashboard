@@ -163,17 +163,11 @@ const SelfCarDrivingtable = () => {
     setIsLoading(true)
 
     try {
-      const res = await axios.post(`${apiUrl}/api/self-drive-list`, {
-        "limit": 10,
-        "page": 1,
-        "userName": "test user",
-        "status": status
-      })
-      // console.log("response for self car driving: ", res.data.data.data)
-
-      setData(res.data.data.data);
-      setFilteredData(res.data.data.data);
-      setPaginationData(res.data.data.pagination)
+      const res = await axios.get(`${apiUrl}/api/self-drive`);
+      const bookings = Array.isArray(res.data?.data) ? res.data.data : [];
+      setData(bookings);
+      setFilteredData(bookings);
+      setPaginationData({});
       setIsLoading(false)
 
     } catch (err) {

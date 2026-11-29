@@ -4,6 +4,7 @@ import { ChevronRight, Plus } from "lucide-react";
 import AddedHotels from "../components/AddedHotels";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import NoData from "../components/NoData";
 
 const HotelsPage = () => {
   // Auth 
@@ -15,6 +16,7 @@ const HotelsPage = () => {
   const [pageNumber, setPageNumber] = useState(1)
   const [filteredData, setFilteredData] = useState([])
   const [promotionFilter, setPromotionFilter] = useState("all")
+  const [isLoading, setIsLoading] = useState(true)
 
   // side effects 
   useEffect(() => {
@@ -47,6 +49,7 @@ const HotelsPage = () => {
   // functions
 
   async function getHotels() {
+    setIsLoading(true)
     try {
       const response = await axios.post(`${apiUrl}/api/hotels-list`, {
         "pageNumber": pageNumber
@@ -55,6 +58,9 @@ const HotelsPage = () => {
       setData(response.data.data.hotels)
     } catch (err) {
       console.error("Error occured while fetching hotel list : ", err.message)
+      setData([])
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -98,7 +104,16 @@ const HotelsPage = () => {
             </div>
           </div>
           {/* hotel listing  */}
-          <AddedHotels data={filteredData} />
+          {isLoading ? (
+            <div className="flex h-[50vh] flex-col items-center justify-center" role="status" aria-live="polite">
+              <div className="loader" />
+              <p className="mt-4 animate-pulse font-medium text-gray-500">Loading hotels...</p>
+            </div>
+          ) : filteredData.length === 0 ? (
+            <NoData />
+          ) : (
+            <AddedHotels data={filteredData} />
+          )}
         </div>
       </section>
     </>

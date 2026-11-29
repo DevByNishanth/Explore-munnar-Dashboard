@@ -70,16 +70,11 @@ const BookedBikeRentalsTable = () => {
     setIsLoading(true);
 
     try {
-      const res = await axios.post(`${apiUrl}/api/bike-rentals-list`, {
-        limit: 10,
-        page: 1,
-        userName: "test user",
-        status: status,
-      });
-      // console.log("response : ", res.data.data.data)
-      setData(res.data.data.data);
-      setFilteredData(res.data.data.data);
-      setPaginationData(res.data.data.pagination);
+      const res = await axios.get(`${apiUrl}/api/bike-rentals`);
+      const bookings = Array.isArray(res.data?.data) ? res.data.data : [];
+      setData(bookings);
+      setFilteredData(bookings);
+      setPaginationData({});
       setIsLoading(false);
     } catch (err) {
       setIsLoading(false);

@@ -439,9 +439,8 @@ const CabBookingTable = () => {
       return;
     }
     const filteredData = data.filter((item) => {
-      return (
-        item.user_name.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      const name = item.name || item.user_name || "";
+      return name.toLowerCase().includes(searchQuery.toLowerCase());
     });
     setFilteredData(filteredData);
   }
@@ -462,17 +461,11 @@ const CabBookingTable = () => {
   async function fetchBookingData() {
     try {
       setIsLoading(true)
-      const res = await axios.post(`${apiUrl}/api/cab-booking-list`, {
-        "limit": 10,
-        "page": 1,
-        "userName": "test user",
-        "status": status
-      })
-      // console.log("response for cab booking table : ", res.data.data.data)
-
-      setData(res.data.data.data);
-      setFilteredData(res.data.data.data);
-      setPaginationData(res.data.data.pagination)
+      const res = await axios.get(`${apiUrl}/api/cab-booking`);
+      const bookings = Array.isArray(res.data?.data) ? res.data.data : [];
+      setData(bookings);
+      setFilteredData(bookings);
+      setPaginationData({});
       setIsLoading(false)
     } catch (err) {
       setIsLoading(false)
